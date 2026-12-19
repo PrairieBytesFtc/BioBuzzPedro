@@ -25,16 +25,25 @@ public class pedrotesting extends LinearOpMode {
 
     private final PoseFactory poseFactory = PoseFactory.degrees();
 
-    private final Pose start = poseFactory.of(23.0641, 3.6462, 90);
-    private final Pose path1 = poseFactory.of(46.5667, 21.7291, 60);
-    private final Pose point2 = poseFactory.of(35.3625, 38.9411, 11.5555);
-    private final Pose point2Control1 = poseFactory.of(80.6571, 48.2022, 0);
+    private final Pose start = poseFactory.of(108, 135, 270);
+    private final Pose path1 = poseFactory.of(108, 118.8411, 230);
+    private final Pose point2 = poseFactory.of(135, 118.5695, 90);
+    private final Pose point3 = poseFactory.of(135, 133, 90);
+    private final Pose point4Start = poseFactory.of(135, 133, 90);
+    private final Pose point4 = poseFactory.of(108, 118.8411, 230);
+    private final Pose point4Control1 = poseFactory.of(127.4573, 111.6391, 0);
 
     // Autonomous routine
     public Command autoRoutine() {
         return sequential(
                 follow(follower, path1()),
-                follow(follower, path2())
+                waitMs(3000),
+                follow(follower, path2()),
+                waitMs(3000),
+                follow(follower, path3()),
+                waitMs(3000),
+                follow(follower, path4()),
+                waitMs(3000)
         );
     }
 
@@ -70,6 +79,14 @@ public class pedrotesting extends LinearOpMode {
     }
 
     public Path path2() {
-        return Paths.curve(path1, point2Control1, point2).reverseTangent();
+        return Paths.line(path1, point2).constant(point2);
+    }
+
+    public Path path3() {
+        return Paths.line(point2, point3).constant(point3);
+    }
+
+    public Path path4() {
+        return Paths.curve(point4Start, point4Control1, point4).linear(point4Start, point4);
     }
 }

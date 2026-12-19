@@ -28,14 +28,21 @@ public class PedroV2 extends LinearOpMode {
     private final Pose start = poseFactory.of(9, -48, 0);
     private final Pose path1 = poseFactory.of(15, -36, -30);
     private final Pose point2Start = poseFactory.of(15, -36, -30);
+    private final Pose point2Control2 = poseFactory.of(15, -29, -90);
+
     private final Pose point2 = poseFactory.of(20, -10, -180);
+
+
+
 
 
     // Autonomous routine
     public Command autoRoutine() {
         return sequential(
-                follow(follower, path1()),
-                follow(follower, path2())
+                follow(follower, path1())
+                //follow(follower, path2())
+
+
         );
     }
 
@@ -67,9 +74,13 @@ public class PedroV2 extends LinearOpMode {
     }
 
     public Path path1() {
-        return Paths.line(start, path1).linear(start, path1);
+        return Paths.through(start, point2Control2, point2).linear(start, point2);
     }
     public Path path2() {
-        return Paths.line(point2Start, point2).linear(point2Start, point2);
+        return Paths.curve(start, point2).linear(start, point2);
     }
+
+
+
+
 }
